@@ -62,7 +62,7 @@
         data-menu-close
         class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2 mt-2 w-full rounded-full"
       >
-        Conheça o PlanPaz {{ icon('arrow-up-right') }}
+        Conheça o Planpaz {{ icon('arrow-up-right') }}
       </a>
     </nav>
   </header>
@@ -91,7 +91,7 @@
             href="{{ url_for('planpaz') }}"
             class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-10 px-8 rounded-full"
           >
-            Conheça o PlanPaz {{ icon('arrow-right') }}
+            Conheça o Planpaz {{ icon('arrow-right') }}
           </a>
           <a
             href="#concepcao"
@@ -207,7 +207,7 @@
               alt=""
               class="size-4 object-contain"
             >
-            PlanPaz
+            Planpaz
           </span>
         </div>
 
@@ -224,7 +224,7 @@
           <div>
             <p class="text-xs uppercase text-leaf">Produto principal</p>
             <h2 class="mt-4 text-5xl font-semibold sm:text-7xl">
-              PlanPaz<span class="text-leaf">.</span>
+              Planpaz<span class="text-leaf">.</span>
             </h2>
             <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
               Nosso principal projeto: um aplicativo que incentiva o cultivo de plantas caseiras, transformando pequenas atitudes individuais em impacto socioambiental positivo.
@@ -234,7 +234,7 @@
               href="{{ url_for('planpaz') }}"
               class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-10 px-8 mt-8 w-full rounded-full transition-transform hover:-translate-y-0.5 sm:w-auto"
             >
-              Conheça o PlanPaz {{ icon('arrow-up-right') }}
+              Conheça o Planpaz {{ icon('arrow-up-right') }}
             </a>
           </div>
         </div>
@@ -267,15 +267,24 @@
               tabindex="0"
               class="member-card group relative aspect-square overflow-hidden rounded-lg border border-border bg-card outline-none sm:aspect-[3/4]{% if loop.last %} max-sm:aspect-[7/4]{% endif %}"
             >
-              <div class="absolute inset-0 bg-gradient-to-t from-primary/15 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"></div>
-              <span class="member-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-foreground/10 to-transparent"></span>
+              {% if member.photo %}
+              <img
+                src="{{ url_for('static', filename=member.photo) }}"
+                alt="Foto de {{ member.name }}"
+                class="absolute inset-0 size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              >
+              {% else %}
               <div class="absolute inset-0 flex items-center justify-center pb-10">
                 <span class="relative flex items-center justify-center">
                   <span class="member-ring absolute size-20 rounded-full border border-primary/60"></span>
                   {{ icon('user-round', 'member-icon size-14 text-muted-foreground/35 group-hover:text-primary group-focus-visible:text-primary', stroke_width='1') }}
                 </span>
               </div>
-              <span class="absolute left-4 top-4 font-mono text-xs text-muted-foreground transition-colors group-hover:text-primary">{{ member.index }}</span>
+              {% endif %}
+
+              <div class="absolute inset-0 bg-gradient-to-t from-primary/15 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"></div>
+              <span class="member-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-foreground/10 to-transparent"></span>
+              <span class="absolute left-4 top-4 rounded bg-background/75 px-1.5 py-0.5 font-mono text-xs text-muted-foreground backdrop-blur-sm transition-colors group-hover:text-primary">{{ member.index }}</span>
               <div class="absolute inset-x-0 bottom-0 border-t border-border bg-background/90 p-3 backdrop-blur sm:p-4">
                 <span class="member-bar absolute inset-x-0 top-0 h-px bg-primary"></span>
                 <p class="truncate text-sm font-medium">{{ member.name }}</p>

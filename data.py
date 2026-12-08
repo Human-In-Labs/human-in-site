@@ -74,11 +74,11 @@ VALUES = [
 ]
 
 TEAM_MEMBERS = [
-    {"index": "01", "name": "Andrew Gabriel", "role": "Scrum Master", "delay": 0},
-    {"index": "02", "name": "João Manuel", "role": "Dev Backend", "delay": 90},
-    {"index": "03", "name": "Leonardo Ciardi", "role": "Dev Frontend", "delay": 180},
-    {"index": "04", "name": "João Paulo", "role": "Design", "delay": 270},
-    {"index": "05", "name": "Matheus Pietro", "role": "Design", "delay": 360},
+    {"index": "01", "name": "Andrew Gabriel", "role": "Scrum Master", "delay": 0, "photo": "images/andrew-gabriel.jpeg"},
+    {"index": "02", "name": "Leonardo Ciardi", "role": "Product Owner", "delay": 180, "photo": "images/leonardo-ciardi.png"},
+    {"index": "03", "name": "João Manuel", "role": "Developer", "delay": 90, "photo": "images/joao-manuel.jpeg"},
+    {"index": "04", "name": "João Paulo", "role": "Developer", "delay": 270, "photo": "images/joao-paulo.jpeg"},
+    {"index": "05", "name": "Matheus Pietro", "role": "Developer", "delay": 360, "photo": "images/matheus-pietro.jpeg"},
 ]
 
 PLANPAZ_META = {

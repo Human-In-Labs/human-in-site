@@ -11,3 +11,18 @@ html {
 [hidden] {
   display: none !important;
 }
+
+/* Textos gerais em Inter */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Títulos e subtítulos em Poppins */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Subtítulos de seção e rótulos em caixa alta */
+section p.uppercase {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+}
